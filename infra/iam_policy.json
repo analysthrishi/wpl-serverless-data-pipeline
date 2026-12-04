@@ -1,0 +1,38 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadRawWriteCleanAndQuarantine",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::YOUR-BUCKET-NAME/*"
+    },
+    {
+      "Sid": "ListBucket",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::YOUR-BUCKET-NAME"
+    },
+    {
+      "Sid": "GlueCatalog",
+      "Effect": "Allow",
+      "Action": [
+        "glue:GetDatabase", "glue:GetTable", "glue:CreateTable", "glue:UpdateTable",
+        "glue:GetPartition", "glue:GetPartitions", "glue:BatchCreatePartition",
+        "glue:CreatePartition", "glue:UpdatePartition", "glue:DeletePartition",
+        "glue:BatchDeletePartition"
+      ],
+      "Resource": [
+        "arn:aws:glue:eu-west-2:YOUR-ACCOUNT-ID:catalog",
+        "arn:aws:glue:eu-west-2:YOUR-ACCOUNT-ID:database/wpl",
+        "arn:aws:glue:eu-west-2:YOUR-ACCOUNT-ID:table/wpl/*"
+      ]
+    },
+    {
+      "Sid": "Alerts",
+      "Effect": "Allow",
+      "Action": ["sns:Publish"],
+      "Resource": "arn:aws:sns:eu-west-2:YOUR-ACCOUNT-ID:wpl-data-alerts"
+    }
+  ]
+}

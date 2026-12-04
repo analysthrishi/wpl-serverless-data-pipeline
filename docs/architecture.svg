@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="660" viewBox="0 0 1400 660" font-family="Inter, DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9z" fill="#5F5E5A"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9z" fill="#D85A30"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="660" fill="#FFFFFF"/>
+
+  <text x="40" y="58" font-size="26" font-weight="600" fill="#2C2C2A">wpl-serverless-data-pipeline</text>
+  <text x="40" y="86" font-size="15" fill="#5F5E5A">Serverless WPL cricket data pipeline on AWS</text>
+
+  <!-- CloudWatch -->
+  <rect x="560" y="30" width="200" height="72" rx="10" fill="#F1EFE8" stroke="#888780"/>
+  <text x="660" y="62" font-size="16" font-weight="600" fill="#2C2C2A" text-anchor="middle">Amazon CloudWatch</text>
+  <text x="660" y="84" font-size="13" fill="#5F5E5A" text-anchor="middle">Logs every run</text>
+
+  <!-- Main row -->
+  <rect x="40" y="180" width="200" height="110" rx="10" fill="#F1EFE8" stroke="#888780"/>
+  <text x="140" y="222" font-size="16" font-weight="600" fill="#2C2C2A" text-anchor="middle">Cricsheet</text>
+  <text x="140" y="246" font-size="13" fill="#5F5E5A" text-anchor="middle">WPL ball-by-ball</text>
+  <text x="140" y="266" font-size="13" fill="#5F5E5A" text-anchor="middle">match JSON files</text>
+
+  <rect x="300" y="180" width="200" height="110" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="400" y="222" font-size="16" font-weight="600" fill="#085041" text-anchor="middle">Amazon S3</text>
+  <text x="400" y="246" font-size="13" fill="#0F6E56" text-anchor="middle">raw-wpl/</text>
+  <text x="400" y="266" font-size="13" fill="#0F6E56" text-anchor="middle">landing zone</text>
+
+  <rect x="560" y="180" width="200" height="110" rx="10" fill="#EEEDFE" stroke="#534AB7"/>
+  <text x="660" y="212" font-size="16" font-weight="600" fill="#3C3489" text-anchor="middle">AWS Lambda</text>
+  <text x="660" y="236" font-size="13" fill="#534AB7" text-anchor="middle">1. Validate</text>
+  <text x="660" y="254" font-size="13" fill="#534AB7" text-anchor="middle">2. Flatten to tables</text>
+  <text x="660" y="272" font-size="13" fill="#534AB7" text-anchor="middle">3. Write Parquet</text>
+
+  <rect x="820" y="180" width="200" height="110" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="920" y="216" font-size="16" font-weight="600" fill="#085041" text-anchor="middle">Amazon S3</text>
+  <text x="920" y="240" font-size="13" fill="#0F6E56" text-anchor="middle">clean-wpl/ Parquet</text>
+  <text x="920" y="260" font-size="13" fill="#0F6E56" text-anchor="middle">partitioned by</text>
+  <text x="920" y="278" font-size="13" fill="#0F6E56" text-anchor="middle">season / match_id</text>
+
+  <rect x="1080" y="180" width="200" height="110" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+  <text x="1180" y="216" font-size="16" font-weight="600" fill="#0C447C" text-anchor="middle">AWS Glue</text>
+  <text x="1180" y="240" font-size="13" fill="#185FA5" text-anchor="middle">Data Catalog</text>
+  <text x="1180" y="260" font-size="13" fill="#185FA5" text-anchor="middle">db: wpl</text>
+  <text x="1180" y="278" font-size="13" fill="#185FA5" text-anchor="middle">matches, deliveries</text>
+
+  <!-- Second row -->
+  <rect x="430" y="400" width="200" height="90" rx="10" fill="#FAECE7" stroke="#993C1D"/>
+  <text x="530" y="438" font-size="16" font-weight="600" fill="#712B13" text-anchor="middle">Amazon S3</text>
+  <text x="530" y="462" font-size="13" fill="#993C1D" text-anchor="middle">failed/ (bad files)</text>
+
+  <rect x="690" y="400" width="200" height="90" rx="10" fill="#FAECE7" stroke="#993C1D"/>
+  <text x="790" y="438" font-size="16" font-weight="600" fill="#712B13" text-anchor="middle">Amazon SNS</text>
+  <text x="790" y="462" font-size="13" fill="#993C1D" text-anchor="middle">wpl-data-alerts</text>
+
+  <rect x="690" y="550" width="200" height="72" rx="10" fill="#F1EFE8" stroke="#888780"/>
+  <text x="790" y="582" font-size="16" font-weight="600" fill="#2C2C2A" text-anchor="middle">Email alert</text>
+  <text x="790" y="604" font-size="13" fill="#5F5E5A" text-anchor="middle">what failed and why</text>
+
+  <rect x="1080" y="400" width="200" height="90" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+  <text x="1180" y="438" font-size="16" font-weight="600" fill="#0C447C" text-anchor="middle">Amazon Athena</text>
+  <text x="1180" y="462" font-size="13" fill="#185FA5" text-anchor="middle">serverless SQL</text>
+
+  <rect x="1080" y="550" width="200" height="72" rx="10" fill="#F1EFE8" stroke="#888780"/>
+  <text x="1180" y="582" font-size="16" font-weight="600" fill="#2C2C2A" text-anchor="middle">Analyst</text>
+  <text x="1180" y="604" font-size="13" fill="#5F5E5A" text-anchor="middle">stats and insights</text>
+
+  <!-- Arrows: happy path -->
+  <line x1="240" y1="235" x2="297" y2="235" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+  <text x="270" y="222" font-size="12" fill="#5F5E5A" text-anchor="middle">upload</text>
+  <line x1="500" y1="235" x2="557" y2="235" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+  <text x="530" y="222" font-size="12" fill="#5F5E5A" text-anchor="middle">trigger</text>
+  <line x1="760" y1="235" x2="817" y2="235" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+  <text x="790" y="222" font-size="12" fill="#0F6E56" text-anchor="middle">valid</text>
+  <path d="M760 200 C 900 140, 1000 140, 1120 177" fill="none" stroke="#5F5E5A" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="940" y="140" font-size="12" fill="#5F5E5A" text-anchor="middle">register tables + partitions</text>
+  <line x1="660" y1="180" x2="660" y2="105" stroke="#888780" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#a)"/>
+  <line x1="1180" y1="290" x2="1180" y2="397" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1190" y="350" font-size="12" fill="#5F5E5A">schema</text>
+  <line x1="1080" y1="430" x2="975" y2="293" stroke="#5F5E5A" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="1000" y="380" font-size="12" fill="#5F5E5A" text-anchor="end">reads Parquet</text>
+  <line x1="1180" y1="550" x2="1180" y2="493" stroke="#5F5E5A" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1190" y="526" font-size="12" fill="#5F5E5A">SQL</text>
+
+  <!-- Arrows: failure path -->
+  <line x1="620" y1="290" x2="545" y2="397" stroke="#D85A30" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="700" y1="290" x2="775" y2="397" stroke="#D85A30" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="660" y="345" font-size="12" fill="#993C1D" text-anchor="middle">invalid</text>
+  <line x1="790" y1="490" x2="790" y2="547" stroke="#D85A30" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- Legend -->
+  <rect x="40" y="560" width="16" height="16" rx="3" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="64" y="573" font-size="13" fill="#444441">Storage</text>
+  <rect x="140" y="560" width="16" height="16" rx="3" fill="#EEEDFE" stroke="#534AB7"/>
+  <text x="164" y="573" font-size="13" fill="#444441">Compute</text>
+  <rect x="250" y="560" width="16" height="16" rx="3" fill="#E6F1FB" stroke="#185FA5"/>
+  <text x="274" y="573" font-size="13" fill="#444441">Catalog and query</text>
+  <rect x="40" y="592" width="16" height="16" rx="3" fill="#FAECE7" stroke="#993C1D"/>
+  <text x="64" y="605" font-size="13" fill="#444441">Data quality failure path</text>
+</svg>

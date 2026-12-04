@@ -1,0 +1,9 @@
+{
+  "shop": "Corner Bakery",
+  "date": "2026-12-04",
+  "items": [
+    {"name": "Croissant", "price": 2.10, "quantity": 3},
+    {"name": "Sourdough loaf", "price": 4.50, "quantity": 1}
+  ],
+  "paid": true
+}

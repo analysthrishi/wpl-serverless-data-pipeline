@@ -1,0 +1,20 @@
+# Raw data: download from Cricsheet, never commit
+data/
+wpl_json/
+*.zip
+
+# Secrets and local config
+.env
+*.pem
+.aws/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
